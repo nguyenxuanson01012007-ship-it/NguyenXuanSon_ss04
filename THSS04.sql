@@ -11,7 +11,7 @@ CREATE TABLE Product (
 	product_id INT PRIMARY KEY AUTO_INCREMENT,
     product_name VARCHAR(50) NOT NULL,
     price DECIMAL(10,2) NOT NULL CHECK(price > 0) ,
-    stock INT NOT NULL CHECK(stock > 0),
+    stock INT NOT NULL CHECK(stock >= 0),
     category_id INT NOT NULL,
     FOREIGN KEY (category_id) REFERENCES Categories(category_id)
 );
@@ -22,7 +22,7 @@ VALUES
     ("Thời trang");
 
 INSERT INTO Product (product_name,price,stock,category_id)
-VALUE
+VALUES
 	("iPhone 15",25000000,10,1),
 	("SamsungS23",20000000,5,1),
     ("Áosơminam",500000,50,2),
